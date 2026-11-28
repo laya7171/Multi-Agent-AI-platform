@@ -63,11 +63,11 @@ export const getMessages = async (req, res) => {
   try {
     const message = await Message.find({
       conversationId: req.params.conversationId,
-    }).sort({ updatedAt: -1 });
+    }).sort({ createdAt: 1 });
     return res.status(201).json(message);
   } catch (err) {
     return res
       .status(500)
       .json({ message: "Get message failed", error: err.message });
   }
-}
+};

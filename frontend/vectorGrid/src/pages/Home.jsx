@@ -7,6 +7,9 @@ import { FcGoogle } from "react-icons/fc";
 import { useDispatch, useSelector } from "react-redux";
 import { setUserData } from "../redux/userSlice.js";
 import { useState } from "react";
+import Sidebar from "../components/Sidebar.jsx";
+import ChatArea from "../components/ChatArea.jsx";
+import Artifacts from "../components/Artifacts.jsx";
 
 function Home() {  
   const userData = useSelector((state) => state.user.userData)
@@ -51,6 +54,11 @@ function Home() {
 
   return (
     <div className="h-screen flex bg-black text-white overflow-hidden">
+    <Sidebar />
+    <ChatArea />
+    <Artifacts />  
+
+
       {!userData && <div className="fixed inset-0 x-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
             <div className='w-[340px] bg-[#13151c] border border-white/[0.08] rounded-2xl p-7 flex flex-col gap-5'>
                 <div className='flex flex-col gap-1'>
